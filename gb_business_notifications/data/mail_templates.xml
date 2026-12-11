@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_template_sale_confirmed" model="mail.template">
+            <field name="name">Notificación: Venta confirmada</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">Venta confirmada - {{ object.name }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Se confirmó la venta <strong><t t-out="object.name"/></strong>.</p>
+                    <p>Cliente: <t t-out="object.partner_id.display_name"/></p>
+                    <p>Total: <t t-out="format_amount(object.amount_total, object.currency_id)"/></p>
+                    <p>Vendedor: <t t-out="object.user_id.name or ''"/></p>
+                    <p><a t-att-href="'%s/odoo/sales/%s' % (object.get_base_url(), object.id)">Consultar pedido</a></p>
+                </div>
+            </field>
+        </record>
+        <record id="mail_template_project_confirmed" model="mail.template">
+            <field name="name">Notificación: Proyecto confirmado</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">Proyecto confirmado - {{ object.name }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Se confirmó una venta que tiene proyectos asociados: <strong><t t-out="object.name"/></strong>.</p>
+                    <ul><li t-foreach="ctx.get('gb_project_names', [])" t-as="project_name"><t t-out="project_name"/></li></ul>
+                    <p>Cliente: <t t-out="object.partner_id.display_name"/></p>
+                    <p><a t-att-href="'%s/odoo/sales/%s' % (object.get_base_url(), object.id)">Consultar pedido</a></p>
+                </div>
+            </field>
+        </record>
+        <record id="mail_template_sku_created" model="mail.template">
+            <field name="name">Notificación: Alta de SKU</field>
+            <field name="model_id" ref="product.model_product_product"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">Alta de SKU - {{ object.default_code }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Se registró una referencia interna (SKU) en Odoo.</p>
+                    <p>SKU: <strong><t t-out="object.default_code"/></strong></p>
+                    <p>Producto: <t t-out="object.display_name"/></p>
+                    <p><a t-att-href="'%s/web#id=%s&amp;model=product.product&amp;view_type=form' % (object.get_base_url(), object.id)">Consultar producto</a></p>
+                </div>
+            </field>
+        </record>
+        <record id="mail_template_sale_order_modified" model="mail.template">
+            <field name="name">Notificación: Venta confirmada modificada</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="use_default_to" eval="False"/>
+            <field name="subject">Venta confirmada modificada - {{ object.name }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>El pedido <strong><t t-out="object.name"/></strong>, previamente confirmado y sin factura vinculada, fue modificado.</p>
+                    <p>Cliente: <t t-out="object.partner_id.display_name"/></p>
+                    <p>Total actualizado: <t t-out="format_amount(object.amount_total, object.currency_id)"/></p>
+                    <p><a t-att-href="'%s/odoo/sales/%s' % (object.get_base_url(), object.id)">Consultar pedido</a></p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,7 @@
+<odoo>
+    <record id="notification_recipient_company_rule" model="ir.rule">
+        <field name="name">Destinatarios: compañías permitidas</field>
+        <field name="model_id" ref="model_gb_notification_recipient"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
