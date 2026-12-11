@@ -26,6 +26,19 @@ class TestNotificationEvents(TransactionCase):
         self.assertFalse(menu.web_icon)
         self.assertFalse(menu.child_id)
 
+    def test_access_permissions_odoo20(self):
+        permission = self.env.ref(
+            'gb_business_notifications.access_gb_notification_recipient_system')
+        restriction = self.env.ref(
+            'gb_business_notifications.notification_recipient_company_rule')
+        for access in (permission, restriction):
+            self.assertEqual(access._name, 'ir.access')
+            self.assertEqual(access.model_id.model, 'gb.notification.recipient')
+            self.assertEqual(access.operation, 'crud')
+        self.assertEqual(permission.group_id, self.env.ref('base.group_system'))
+        self.assertFalse(restriction.group_id)
+        self.assertEqual(restriction.domain, "[('company_id', 'in', company_ids)]")
+
     def test_confirm_once_and_modification(self):
         with patch.object(self.recipient_model, '_queue_event', autospec=True) as queue:
             self.order.action_confirm()

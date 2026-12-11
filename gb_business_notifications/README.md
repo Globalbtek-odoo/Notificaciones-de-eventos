@@ -1,5 +1,86 @@
 # Notificaciones de eventos empresariales | Globalbtek
-Odoo 20.0 · Versión 20.0.1.1.0 · GPL-3 · Filas 148–152 del inventario.
+**Odoo 20.0** · Versión 20.0.1.3.0 · Licencia GPL-3
+
+![Notificaciones de eventos empresariales](static/description/portada_notificaciones.png)
+
+## ¿Qué hace este módulo?
+
+Centraliza la configuración de destinatarios de notificaciones automáticas por
+correo electrónico. Permite elegir qué usuarios internos reciben avisos de
+ventas, proyectos y nuevas referencias internas (SKU) de acuerdo con la compañía.
+No requiere TOTVS ni middleware externo.
+
+## Beneficios
+
+- Configuración desde **Ajustes → Notificaciones**, sin una aplicación adicional
+  en el selector principal.
+- Cuatro eventos automáticos y destinatarios seleccionables por compañía.
+- Posibilidad de añadir varios usuarios al mismo evento (un registro por usuario).
+- Activación o archivado de cada destinatario.
+- Cola de correo y plantillas estándar de Odoo.
+- Acceso a la configuración reservado a administradores.
+
+## Demostración con capturas reales de Odoo 20
+
+Las imágenes corresponden a la instancia local donde se comprobó el menú,
+el formulario y el registro guardado. Se recortó el espacio vacío de las
+pantallas para facilitar su lectura.
+
+### Paso 1. Accede a Notificaciones
+
+Abre **Ajustes → Notificaciones** (menú superior, junto a Ajustes generales).
+
+![Lista de notificaciones en Ajustes](static/description/lista_notificaciones.png)
+
+### Paso 2. Configura un destinatario
+
+Presiona **Nuevo** y completa los siguientes campos:
+
+| Campo | Ejemplo |
+|---|---|
+| Compañía | My Company |
+| Evento | Proyecto confirmado |
+| Usuario | Administrator |
+| Activo (Active) | Marcado |
+
+![Formulario de destinatario](static/description/configuracion_destinatario.png)
+
+Selecciona un usuario interno con correo electrónico configurado, guarda
+el registro y verifica que aparezca en la lista. Repite los pasos por cada
+usuario y evento. El registro de la captura corresponde a un proyecto confirmado.
+
+### Paso 3. Genera un evento de prueba
+
+Antes de probar, configura un servidor de correo saliente o un entorno de
+pruebas de correo. Crea un destinatario activo para cada evento que quieras probar.
+
+| Evento | Pasos del ejemplo | Resultado esperado |
+|---|---|---|
+| Venta confirmada | En Ventas, crea una cotización y confírmala. | Se encola el correo de venta confirmada. |
+| Proyecto confirmado | Configura un producto de servicio para crear un proyecto al venderlo. Añádelo a una cotización y confirma. | Se encola el correo si la venta tiene un proyecto asociado. |
+| Alta de SKU | Crea un producto o variante con una referencia interna, o añade la primera referencia a uno existente. | Se encola un correo de alta de SKU. |
+| Venta confirmada modificada | Abre un pedido confirmado sin factura vinculada; modifica una cantidad o precio y guarda. | Se encola el correo de modificación. |
+
+Los resultados anteriores son criterios de prueba, no confirmación de que el
+correo se haya entregado en la instancia mostrada.
+
+### Paso 4. Verifica el correo
+
+1. Activa el modo desarrollador.
+2. En Ajustes, abre el menú técnico de correo electrónico y revisa los correos
+   generados por el asunto correspondiente.
+3. Comprueba los destinatarios y el estado de entrega. El envío depende de la
+   configuración del servidor de correo y la cola de Odoo.
+4. Revisa la nota de auditoría en el pedido o producto, si se generó correctamente.
+
+Para suspender avisos de un destinatario, desmarca **Activo** o archiva el
+registro. Para volver a habilitarlo, localiza los registros archivados y actívalo.
+
+**Ventas comerciales y de Gobierno:** esta edición puede enviar avisos de ambas,
+pero no distingue los tipos de cliente ni dispone de listas de destinatarios
+separadas para ellos. El proyecto se detecta mediante los vínculos estándar de
+Odoo, sin aprobación propietaria de Gobierno.
+
 
 ## Instalación
 1. Copiar esta carpeta de módulo a una ruta de addons personalizada de Odoo.
@@ -9,7 +90,7 @@ Odoo 20.0 · Versión 20.0.1.1.0 · GPL-3 · Filas 148–152 del inventario.
    generales) con permisos de administrador. Crear una fila por evento, usuario interno y compañía.
 4. Configurar el correo saliente de Odoo y comprobar la cola de correos.
 
-## Actualización desde 20.0.1.0.0
+## Actualización desde una versión anterior
 1. Sustituir la carpeta `gb_business_notifications` por esta versión.
 2. Reiniciar Odoo y actualizar la aplicación desde Aplicaciones (no desinstalar).
 3. Recargar el navegador y entrar en **Ajustes → Notificaciones**.
@@ -20,6 +101,20 @@ No hay una aplicación adicional en el selector de aplicaciones. La configuraci�
 sigue limitada a administradores, con separación por compañía. Cada fila
 corresponde a un usuario interno; se utiliza su correo configurado en Odoo.
 Para varios destinatarios del mismo evento, crear varias filas.
+
+## Cambios en 20.0.1.3.0
+
+- README y ficha comercial ampliados en español.
+- Portada y capturas reales del menú, formulario y registro de destinatarios.
+- Sin cambios de lógica, modelos, seguridad, vistas o plantillas de correo
+  respecto de 20.0.1.2.0.
+
+## Cambios en 20.0.1.2.0
+- Compatibilidad con el modelo de seguridad `ir.access` de Odoo 20.
+- Los permisos de administrador y la restricción global por compañías activas
+  se centralizan en `security/ir.access.csv`.
+- Se mantiene el menú Ajustes → Notificaciones y la lógica de eventos.
+- Se conserva el nombre técnico y el modelo de destinatarios.
 
 ## Eventos (una sola app)
 | Fila | Función | Disparador |
@@ -55,6 +150,19 @@ lugar de reutilizar la lista de SKU; sin separación Comercial/Gobierno.
 El nuevo modelo es gb.notification.recipient: no migra automáticamente registros
 de custom.notification.recipient. Instalar en una base limpia o de prueba sin
 custom_crm_totvs para evitar avisos duplicados por el módulo original.
+
+## Archivos de publicación
+
+- `static/description/index.html`: descripción comercial en español.
+- `static/description/icon.png`: icono de la aplicación.
+- `static/description/portada_notificaciones.png`: portada.
+- `static/description/lista_notificaciones.png` y
+  `configuracion_destinatario.png`: capturas reales de Odoo 20.
+- `PUBLICACION.md`: instrucciones para cargar el repositorio en Odoo Apps.
+
+La ficha y las capturas se entregan en español según lo solicitado. Las reglas
+oficiales de Odoo Apps exigen que la descripción y capturas de la ficha comercial
+estén en inglés; prepara esos materiales antes de la publicación si corresponde.
 
 ## Pruebas de aceptación priorizadas
 - Configurar destinatarios por evento y confirmar un pedido sin proyecto:

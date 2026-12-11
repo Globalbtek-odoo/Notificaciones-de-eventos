@@ -1,15 +1,59 @@
 <section class="oe_container">
+  <div class="oe_row oe_spaced text-center">
+    <h2 class="oe_slogan" style="color:#5B477A;">Notificaciones de eventos empresariales</h2>
+    <h3 class="oe_slogan">Configura los destinatarios desde Ajustes de Odoo 20</h3>
+    <img class="img-fluid rounded" src="portada_notificaciones.png" alt="Portada de Notificaciones de eventos empresariales"/>
+    <p class="mt-4">Centraliza los avisos internos de ventas, proyectos y alta de SKU. Selecciona usuarios y compañías sin depender de integraciones externas.</p>
+  </div>
+</section>
+<section class="oe_container">
   <div class="oe_row oe_spaced">
-    <h2 class="oe_slogan" style="color:#63519B;">Notificaciones de eventos empresariales</h2>
-    <h3 class="oe_slogan">Configura destinatarios desde Ajustes</h3>
-    <p class="text-center">Abre Ajustes y selecciona Notificaciones en el menú superior. Configura los usuarios internos que deben recibir los avisos de cada evento y compañía.</p>
+    <h2 class="text-center" style="color:#5B477A;">Cuatro eventos automáticos</h2>
+    <div class="row mt-4">
+      <div class="col-md-6 mb-4">
+        <h4>1. Venta confirmada</h4>
+        <p>Notifica al confirmar un pedido de venta.</p>
+      </div>
+      <div class="col-md-6 mb-4">
+        <h4>2. Proyecto confirmado</h4>
+        <p>Notifica al confirmar una venta con proyectos asociados.</p>
+      </div>
+      <div class="col-md-6 mb-4">
+        <h4>3. Alta de SKU</h4>
+        <p>Notifica la creación o primera asignación de una referencia interna de producto.</p>
+      </div>
+      <div class="col-md-6 mb-4">
+        <h4>4. Venta confirmada modificada</h4>
+        <p>Notifica cambios comerciales en pedidos confirmados que aún no tienen factura vinculada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="text-center" style="color:#5B477A;">Configura tus notificaciones</h2>
+    <h4 class="mt-4">Paso 1. Abre Ajustes → Notificaciones</h4>
+    <p>Accede a la pestaña situada junto a Ajustes generales. Consulta y administra los destinatarios de los eventos.</p>
+    <img class="img-fluid border rounded" src="lista_notificaciones.png" alt="Captura real de la lista de notificaciones en Odoo 20"/>
+    <h4 class="mt-4">Paso 2. Crea un destinatario</h4>
+    <p>Selecciona Nuevo, elige la compañía, el evento y un usuario interno. Activa el registro y guárdalo. Añade una fila por usuario y evento.</p>
+    <img class="img-fluid border rounded" src="configuracion_destinatario.png" alt="Captura real del formulario de destinatario para Proyecto confirmado"/>
+    <h4 class="mt-4">Paso 3. Genera un evento y comprueba el correo</h4>
+    <p>Por ejemplo, confirma una venta con un proyecto asociado. Con los destinatarios activos y el correo saliente configurado, el módulo encola la notificación para su envío mediante Odoo.</p>
+    <p>Las capturas muestran la configuración real del módulo. El envío de correo requiere la configuración y prueba del servicio de correo de la instancia.</p>
+  </div>
+</section>
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2 class="text-center" style="color:#5B477A;">Características</h2>
     <ul>
-      <li>Venta confirmada.</li>
-      <li>Proyecto asociado a una venta confirmada.</li>
-      <li>Alta de SKU (referencia interna).</li>
-      <li>Modificación de un pedido confirmado sin factura vinculada.</li>
+      <li>Destinatarios configurables por evento, usuario y compañía.</li>
+      <li>Activación y archivado de destinatarios.</li>
+      <li>Acceso a la configuración limitado a administradores.</li>
+      <li>Plantillas y cola de correo de Odoo.</li>
+      <li>Aplicación independiente de TOTVS y middleware.</li>
     </ul>
-    <p class="text-center">Envío por correo mediante las plantillas y la cola de Odoo. Configuración reservada a administradores.</p>
-    <p class="text-center">Versión objetivo: Odoo 20 · Globalbtek · No requiere TOTVS.</p>
+    <p>Las ventas comerciales y de Gobierno se procesan con los mismos tipos de eventos; no existe una clasificación separada de clientes.</p>
+    <p class="text-center">Odoo 20.0 · Globalbtek · GPL-3</p>
   </div>
 </section>

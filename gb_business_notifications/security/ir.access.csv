@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_gb_notification_recipient_system,Destinatarios: administradores,gb.notification.recipient,base.group_system,crud,
+notification_recipient_company_rule,Destinatarios: compañías permitidas,gb.notification.recipient,,crud,"[('company_id', 'in', company_ids)]"
